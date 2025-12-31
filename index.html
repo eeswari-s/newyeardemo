@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+*{
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#000;
+}
+
+/* ================= VIDEO BACKGROUND ================= */
+.video-bg{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+}
+
+.video-bg video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:brightness(.6) contrast(1.15);
+}
+
+/* ================= LOGIN CARD (PREMIUM GLOW) ================= */
+.card{
+  position:relative;
+  z-index:2;
+  width:420px;
+  padding:55px 45px;
+  border-radius:32px;
+
+  background:linear-gradient(
+    145deg,
+    rgba(255,255,255,0.28),
+    rgba(255,255,255,0.08)
+  );
+
+  backdrop-filter:blur(40px);
+  text-align:center;
+  color:#fff;
+
+  /* 🌟 IMPRESSIVE GLOW */
+  box-shadow:
+    0 0 25px rgba(255,193,7,.35),
+    0 0 60px rgba(0,229,255,.25),
+    0 40px 120px rgba(0,0,0,.9),
+    inset 0 1px 1px rgba(255,255,255,.4);
+
+  border:1px solid rgba(255,255,255,.25);
+
+  animation:videoEnter 1.1s cubic-bezier(.25,1.4,.4,1);
+}
+
+/* soft ambient glow layer */
+.card::before{
+  content:"";
+  position:absolute;
+  inset:-18px;
+  border-radius:36px;
+  background:linear-gradient(
+    135deg,
+    rgba(255,193,7,.35),
+    rgba(0,229,255,.35),
+    rgba(255,64,129,.3)
+  );
+  filter:blur(40px);
+  opacity:.6;
+  z-index:-1;
+}
+
+@keyframes videoEnter{
+  0%{opacity:0;transform:scale(.6)}
+  60%{opacity:1;transform:scale(1.07)}
+  100%{transform:scale(1)}
+}
+
+/* ================= TITLE ================= */
+h1{
+  margin:0;
+  font-size:32px;
+  letter-spacing:1.2px;
+  text-shadow:0 0 18px rgba(255,255,255,.4);
+}
+
+/* ================= INPUT ================= */
+input{
+  width:100%;
+  margin-top:38px;
+  padding:18px;
+  border:none;
+  border-radius:18px;
+  background:rgba(255,255,255,0.96);
+  font-size:16px;
+  outline:none;
+  transition:.3s;
+}
+
+input:focus{
+  transform:scale(1.05);
+  box-shadow:0 0 18px rgba(255,193,7,.7);
+}
+
+/* error shake */
+input.error{
+  animation:shake .35s;
+  box-shadow:0 0 0 2px rgba(255,80,80,.7);
+}
+
+@keyframes shake{
+  0%{transform:translateX(0)}
+  25%{transform:translateX(-8px)}
+  50%{transform:translateX(8px)}
+  75%{transform:translateX(-6px)}
+  100%{transform:translateX(0)}
+}
+
+/* ================= BUTTON ================= */
+.btn-wrap{
+  margin-top:48px;
+}
+
+button{
+  width:100%;
+  padding:18px;
+  border:none;
+  border-radius:24px;
+  background:linear-gradient(135deg,#b7ff00,#07ffff);
+  font-size:17px;
+  font-weight:700;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:.35s;
+
+  box-shadow:
+    0 0 25px rgba(19, 206, 113, 0.8),
+    inset 0 2px 6px rgba(255,255,255,.5);
+}
+
+button:hover{
+  transform:scale(1.08);
+  box-shadow:
+    0 0 45px rgba(255,193,7,1),
+    0 0 80px rgba(255,152,0,.8);
+}
+
+button:active{
+  transform:scale(.95);
+}
+
+/* ================= EXIT ZOOM ================= */
+.zoom-exit{
+  animation:videoZoom .7s cubic-bezier(.3,1,.3,1) forwards;
+}
+
+@keyframes videoZoom{
+  to{
+    transform:scale(6);
+    opacity:0;
+  }
+}
+
+/* ===============================
+   📱 MOBILE (max-width: 480px)
+================================ */
+@media (max-width:480px){
+
+  .card{
+    width:90%;
+    padding:38px 26px;
+    border-radius:26px;
+  }
+
+  h1{
+    font-size:24px;
+    letter-spacing:1px;
+  }
+
+  input{
+    margin-top:26px;
+    padding:14px;
+    font-size:15px;
+  }
+
+  button{
+    padding:15px;
+    font-size:15px;
+    border-radius:20px;
+  }
+}
+
+
+/* ===============================
+   📱📲 SMALL TABLETS (481px–768px)
+================================ */
+@media (min-width:481px) and (max-width:768px){
+
+  .card{
+    width:380px;
+    padding:45px 35px;
+  }
+
+  h1{
+    font-size:28px;
+  }
+
+  input{
+    padding:16px;
+  }
+
+  button{
+    padding:16px;
+  }
+}
+
+
+/* ===============================
+   💻 LAPTOP (769px–1024px)
+================================ */
+@media (min-width:769px) and (max-width:1024px){
+
+  .card{
+    width:420px;
+  }
+
+  h1{
+    font-size:30px;
+  }
+}
+
+
+/* ===============================
+   🖥️ DESKTOP & LARGE SCREENS (1025px+)
+================================ */
+@media (min-width:1025px){
+
+  .card{
+    width:420px;
+  }
+}
+
+
+/* ===============================
+   🎥 VIDEO OPTIMIZATION – MOBILE
+================================ */
+@media (max-width:768px){
+
+  .video-bg video{
+    object-position:center;
+    filter:brightness(.55) contrast(1.1);
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 🎥 VIDEO BACKGROUND -->
+<div class="video-bg">
+  <video autoplay muted loop playsinline>
+    <source src="bg-video2.mp4" type="video/mp4">
+  </video>
+</div>
+
+<!-- LOGIN CARD -->
+<div class="card" id="card">
+  <h1>WELCOME</h1>
+
+  <input id="name" placeholder="Your Name">
+
+  <div class="btn-wrap">
+    <button onclick="login()">ENTER</button>
+  </div>
+</div>
+
+<script>
+function login(){
+  const input = document.getElementById("name");
+  const name = input.value.trim();
+
+  if(!name){
+    input.classList.add("error");
+    setTimeout(()=>input.classList.remove("error"),400);
+    return;
+  }
+
+  localStorage.setItem("username",name);
+
+  document.getElementById("card").classList.add("zoom-exit");
+
+  setTimeout(()=>{
+    window.location.href="wish.html";
+  },650);
+}
+</script>
+
+</body>
+</html>

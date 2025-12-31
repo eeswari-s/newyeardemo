@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Your 2026 Wish</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:Poppins,sans-serif;
+}
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:radial-gradient(circle at top,#1a237e,#050014,#000);
+  color:#fff;
+  overflow:hidden;
+    cursor:none;
+}
+
+/* ================= MAIN CARD ================= */
+.card{
+  width:94%;
+  max-width:700px;
+  padding:50px;
+  border-radius:34px;
+  background:rgba(255,255,255,0.14);
+  backdrop-filter:blur(30px);
+  text-align:center;
+  box-shadow:0 45px 90px rgba(0,0,0,.8);
+  animation:fade 1s ease;
+  position:relative;
+}
+@keyframes fade{
+  from{opacity:0;transform:scale(.9)}
+  to{opacity:1}
+}
+
+/* ================= GIFTS ================= */
+.gifts{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:45px;
+  margin:55px 0;
+}
+.gift{
+  position:relative;
+  height:200px;
+  border-radius:28px;
+  cursor:pointer;
+  background:linear-gradient(135deg,#8e24aa,#1e88e5);
+  box-shadow:
+    inset 0 12px 20px rgba(255,255,255,.45),
+    0 35px 80px rgba(0,0,0,.85);
+  transition:.6s;
+  overflow:hidden;
+}
+.gift::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  width:38px;
+  margin:auto;
+  background:linear-gradient(180deg,#ede7f6,#bbdefb);
+  box-shadow:0 0 30px rgba(180,130,255,1);
+}
+.gift::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;
+  top:50%;
+  height:36px;
+  transform:translateY(-50%);
+  background:linear-gradient(90deg,#ede7f6,#bbdefb);
+  box-shadow:0 0 30px rgba(180,130,255,1);
+}
+.gift span{
+  position:absolute;
+  inset:-60%;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,.7),transparent);
+  animation:shine 2.8s infinite;
+}
+@keyframes shine{
+  from{transform:translateX(-100%)}
+  to{transform:translateX(100%)}
+}
+.gift:hover{
+  transform:translateY(-24px) scale(1.12);
+  box-shadow:
+    0 0 70px rgba(124,77,255,1),
+    0 55px 120px rgba(0,0,0,1);
+}
+
+/* ================= POPUP ================= */
+.popup{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle,rgba(10,10,40,.9),rgba(0,0,0,.98));
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:10;
+}
+.popup-card{
+  width:90%;
+  max-width:460px;
+  padding:45px 35px;
+  border-radius:34px;
+  background:linear-gradient(
+    135deg,
+    rgba(103,58,183,.45),
+    rgba(33,150,243,.4),
+    rgba(156,39,176,.45)
+  );
+  backdrop-filter:blur(28px);
+  box-shadow:
+    0 45px 90px rgba(0,0,0,.9),
+    0 0 80px rgba(124,77,255,1);
+}
+.popup-card h3{
+  font-size:23px;
+  line-height:1.7;
+  color:#e3f2fd;
+  text-shadow:
+    0 0 20px rgba(156,39,176,.9),
+    0 0 30px rgba(33,150,243,.7);
+}
+.ok{
+  margin-top:34px;
+  padding:16px 52px;
+  border-radius:22px;
+  font-weight:700;
+  cursor:pointer;
+  color:#fff;
+  background:linear-gradient(135deg,#7c4dff,#42a5f5);
+  box-shadow:
+    0 0 30px rgba(124,77,255,1),
+    inset 0 3px 8px rgba(255,255,255,.35);
+}
+
+/* ================= FINAL PAGE ================= */
+.hidden{display:none}
+
+#finalPage{
+  background:
+    radial-gradient(circle at top,rgba(255,215,0,.25),transparent 40%),
+    radial-gradient(circle at bottom,rgba(63,81,181,.25),transparent 45%),
+    #050014;
+  overflow:hidden;
+}
+
+/* Fireworks sparkle */
+#finalPage::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle,#ffd700 2px,transparent 3px),
+    radial-gradient(circle,#ffd700 2px,transparent 3px);
+  background-size:140px 140px;
+  opacity:.25;
+  animation:sparkle 6s linear infinite;
+  pointer-events:none;
+}
+@keyframes sparkle{
+  from{background-position:0 0,70px 70px}
+  to{background-position:140px 140px,210px 210px}
+}
+
+/* BIG GOLD CONTENT */
+.gold-wrapper{
+  text-align:center;
+}
+.gold-crown{
+  font-size:90px;
+  margin-bottom:-35px;
+  filter:drop-shadow(0 0 30px gold);
+  animation:crownFloat 3s ease-in-out infinite;
+}
+@keyframes crownFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+.gold-year{
+  font-size:140px;
+  font-weight:900;
+  letter-spacing:6px;
+  color:#ffd700;
+  text-shadow:
+    0 6px 0 #b8860b,
+    0 14px 30px rgba(0,0,0,.9),
+    0 0 90px rgba(255,215,0,1);
+  animation:goldGlow 2.5s infinite alternate;
+}
+@keyframes goldGlow{
+  from{text-shadow:0 6px 0 #b8860b,0 0 60px gold}
+  to{text-shadow:0 6px 0 #b8860b,0 0 120px gold}
+}
+.gold-text{
+  margin-top:20px;
+  font-size:32px;
+  letter-spacing:3px;
+  text-shadow:0 0 30px rgba(255,215,0,.9);
+}
+
+/* ===== GLOSSY BREAKING NEWS BAR ===== */
+.navbar{
+  position:fixed;
+  top:0; left:0;
+  width:100%;
+  height:64px;
+  display:flex;
+  align-items:center;
+  background:
+    linear-gradient(120deg,
+      rgba(255,255,255,0.25),
+      rgba(255,255,255,0.05),
+      rgba(0,0,0,0.2)
+    ),
+    linear-gradient(90deg,#b71c1c,#0d47a1);
+  backdrop-filter: blur(18px);
+  box-shadow:
+    0 10px 40px rgba(0,0,0,.9),
+    inset 0 1px 0 rgba(255,255,255,.4);
+  overflow:hidden;
+  z-index:999;
+}
+
+/* glossy shine animation */
+.navbar::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-60%;
+  width:40%;
+  height:100%;
+  background:linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,.6),
+    transparent
+  );
+  animation:newsShine 4s infinite;
+}
+@keyframes newsShine{
+  from{left:-60%}
+  to{left:120%}
+}
+
+/* BREAKING label glossy */
+.breaking{
+  background:linear-gradient(135deg,#ff1744,#ff5252);
+  padding:14px 26px;
+  font-weight:900;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:#fff;
+  box-shadow:
+    inset 0 2px 6px rgba(255,255,255,.5),
+    0 0 20px rgba(255,23,68,.9);
+  border-radius:0 18px 18px 0;
+}
+
+/* marquee text glossy */
+.navbar marquee{
+  flex:1;
+  padding-left:20px;
+  font-size:16px;
+  font-weight:600;
+  color:#fff;
+  text-shadow:
+    0 0 8px rgba(255,255,255,.6),
+    0 0 18px rgba(124,77,255,.8);
+}
+
+
+
+/*=====================================================
+/* ===== AMBIENT LIGHT STRUCTURE (IMAGE 1 FEEL) ===== */
+/*=====================================================*/
+/* LIGHT STRUCTURE (simple, minimal – focus on effect) */
+.room-light{
+  position:fixed;
+  top:80px;
+  left:50%;
+  transform:translateX(-50%);
+  width:260px;
+  height:110px;
+  background:
+    linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  border-radius:22px;
+  cursor:pointer;
+  z-index:1000;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  box-shadow:
+    0 25px 60px rgba(0,0,0,.9),
+    inset 0 3px 8px rgba(255,255,255,.25),
+    0 0 40px rgba(0,200,255,.6);
+
+  transition:.4s ease;
+}
+
+/* CLICK ME TEXT */
+.room-light::after{
+  content:"CLICK ME";
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:3px;
+  color:#ffffff;
+  text-shadow:
+    0 0 10px rgba(255,255,255,.9),
+    0 0 25px rgba(0,200,255,1);
+}
+
+/* GRAND GLOW UNDER LIGHT */
+.room-light::before{
+  content:"";
+  position:absolute;
+  bottom:-90px;
+  left:50%;
+  transform:translateX(-50%);
+  width:420px;
+  height:220px;
+  background:radial-gradient(
+    circle,
+    rgba(0,255,255,.45),
+    rgba(255,0,255,.25),
+    transparent 70%
+  );
+  filter:blur(25px);
+  opacity:.9;
+  pointer-events:none;
+}
+
+/* HOVER – more premium */
+.room-light:hover{
+  transform:translateX(-50%) scale(1.08);
+  box-shadow:
+    0 35px 80px rgba(0,0,0,1),
+    0 0 70px rgba(0,200,255,1);
+}
+
+
+/* light beams look */
+.room-light::before,
+.room-light::after{
+  content:"";
+  position:absolute;
+  top:100%;
+  left:0;
+  width:100%;
+  height:140px;
+  background:linear-gradient(
+    to bottom,
+    rgba(0,255,255,.35),
+    rgba(255,0,255,.25),
+    transparent
+  );
+  filter:blur(12px);
+  opacity:.8;
+}
+
+
+/* FULL ROOM LIGHT EFFECT */
+#roomGlow{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:0;
+  z-index:2;
+  transition:1.8s ease;
+  
+  /* THIS is the ROOM LIGHT MAGIC */
+  background:
+    radial-gradient(circle at top,
+      rgba(255,0,255,0.35),
+      rgba(0,180,255,0.25),
+      rgba(0,0,0,0.85)
+    ),
+    radial-gradient(circle at center,
+      rgba(0,255,200,0.25),
+      transparent 65%
+    );
+  
+  filter:
+    blur(1px)
+    saturate(1.4);
+}
+
+/* ON STATE */
+#roomGlow.on{
+  opacity:1;
+}
+
+/*cliock me=================*/
+/* CLICK ME – BIG & GLOWING */
+.click-me-text{
+  font-size:32px;            /* PERUSA */
+  font-weight:900;
+  letter-spacing:5px;
+  color:#ffffff;
+  text-transform:uppercase;
+  cursor:pointer;
+
+  text-shadow:
+    0 0 10px rgba(255,255,255,.9),
+    0 0 25px rgba(0,200,255,1),
+    0 0 45px rgba(255,0,255,.9),
+    0 0 70px rgba(0,255,200,.8);
+
+  animation:glowPulse 2s infinite ease-in-out;
+  transition:.4s ease;
+}
+
+/* SOFT PULSE */
+@keyframes glowPulse{
+  0%,100%{
+    transform:scale(1);
+    opacity:1;
+  }
+  50%{
+    transform:scale(1.08);
+    opacity:.85;
+  }
+}
+
+/* HOVER EFFECTS */
+.room-light:hover .click-me-text{
+  color:#fffde7;
+  letter-spacing:7px;
+  transform:scale(1.15);
+
+  text-shadow:
+    0 0 20px rgba(255,255,255,1),
+    0 0 50px rgba(0,255,255,1),
+    0 0 90px rgba(255,0,255,1),
+    0 0 140px rgba(0,255,200,1);
+}
+
+
+/*=========================butterfly=====================*/
+/* BUTTERFLY CURSOR */
+/* butterfly cursor */
+
+
+
+#butterflyCanvas{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:99999;
+}
+
+/* ===============================
+   📱 MOBILE (max-width: 480px)
+================================ */
+@media (max-width: 480px){
+
+  .card{
+    padding:30px 20px;
+    border-radius:24px;
+  }
+
+  .gifts{
+    grid-template-columns:1fr;
+    gap:30px;
+  }
+
+  .gift{
+    height:160px;
+  }
+
+  .gold-year{
+    font-size:80px;
+    letter-spacing:3px;
+  }
+
+  .gold-text{
+    font-size:20px;
+  }
+
+  .gold-crown{
+    font-size:60px;
+  }
+
+  .navbar{
+    height:54px;
+  }
+
+  .navbar marquee{
+    font-size:13px;
+  }
+
+  .breaking{
+    padding:10px 16px;
+    font-size:12px;
+  }
+
+  .room-light{
+    width:190px;
+    height:80px;
+    top:70px;
+  }
+
+  .click-me-text{
+    font-size:20px;
+    letter-spacing:3px;
+  }
+}
+
+
+/* ===============================
+   📱📲 SMALL TABLETS (481px–768px)
+================================ */
+@media (min-width:481px) and (max-width:768px){
+
+  .card{
+    padding:40px 30px;
+  }
+
+  .gifts{
+    grid-template-columns:repeat(2,1fr);
+    gap:35px;
+  }
+
+  .gift{
+    height:180px;
+  }
+
+  .gold-year{
+    font-size:100px;
+  }
+
+  .gold-text{
+    font-size:24px;
+  }
+
+  .gold-crown{
+    font-size:70px;
+  }
+
+  .room-light{
+    width:220px;
+    height:90px;
+  }
+
+  .click-me-text{
+    font-size:24px;
+  }
+}
+
+
+/* ===============================
+   💻 LAPTOP (769px–1024px)
+================================ */
+@media (min-width:769px) and (max-width:1024px){
+
+  .card{
+    max-width:620px;
+    padding:45px;
+  }
+
+  .gifts{
+    gap:40px;
+  }
+
+  .gift{
+    height:190px;
+  }
+
+  .gold-year{
+    font-size:120px;
+  }
+
+  .gold-text{
+    font-size:28px;
+  }
+
+  .room-light{
+    width:240px;
+    height:100px;
+  }
+
+  .click-me-text{
+    font-size:28px;
+  }
+}
+
+
+/* ===============================
+   🖥️ DESKTOP & LARGE SCREENS (1025px+)
+================================ */
+@media (min-width:1025px){
+
+  .card{
+    max-width:700px;
+  }
+
+  .gifts{
+    gap:45px;
+  }
+
+  .gift{
+    height:200px;
+  }
+
+  .gold-year{
+    font-size:140px;
+  }
+
+  .gold-text{
+    font-size:32px;
+  }
+
+  .click-me-text{
+    font-size:32px;
+  }
+}
+
+
+/* ===============================
+   🖱️ BUTTERFLY CURSOR – MOBILE OFF
+================================ */
+@media (max-width:768px){
+  body{
+    cursor:auto;
+  }
+
+  #butterflyCanvas{
+    display:none;
+  }
+}
+
+</style>
+</head>
+
+<body>
+<!-- BREAKING NEWS BAR -->
+<div class="navbar">
+  <div class="breaking">2026</div>
+  <marquee id="newsText" scrollamount="6" loop="infinite"></marquee>
+</div>
+<!-- GIFT PAGE -->
+<div class="card" id="giftPage">
+  <h2 id="title"></h2>
+  <div class="gifts">
+    <div class="gift" onclick="openPopup()"><span></span></div>
+    <div class="gift" onclick="openPopup()"><span></span></div>
+    <div class="gift" onclick="openPopup()"><span></span></div>
+  </div>
+</div>
+
+<!-- POPUP -->
+<div class="popup hidden" id="popup">
+  <div class="popup-card">
+    <h3 id="popupMsg"></h3>
+    <div class="ok" onclick="showFinal()">OK</div>
+  </div>
+</div>
+
+<!-- FINAL PAGE -->
+<div class="card hidden" id="finalPage">
+  <div class="gold-wrapper">
+    <div class="gold-crown">👑</div>
+    <div class="gold-year">2026</div>
+    <div class="gold-text">Happy New Year</div>
+    <p id="finalMsg" style="font-size:22px;margin-top:20px"></p>
+  </div>
+</div>
+
+<!--==========================================
+==============================================-->
+<!-- ROOM LIGHT SWITCH -->
+<div class="room-light" onclick="toggleRoomLight()">
+      <span class="click-me-text">CLICK ME</span>
+</div>
+
+<!-- ROOM LIGHT OVERLAY -->
+<div id="roomGlow"></div>
+<!--==========================================
+butterfly
+==============================================-->
+<canvas id="butterflyCanvas"></canvas>
+
+
+<script>
+/* 🔒 JS COMPLETELY UNTOUCHED */
+const name = localStorage.getItem("username") || "Friend";
+
+document.getElementById("title").innerText =
+"Dear " + name + ", choose one gift ✨";
+
+const wishes = [
+  name + ", 2026 will be filled with positivity, strength and peace 🌿",
+  name + ", success, happiness and growth are waiting for you in 2026 🌟",
+  name + ", this year will transform your dreams into reality 💫"
+];
+
+function openPopup(){
+  const random = Math.floor(Math.random()*wishes.length);
+  document.getElementById("popupMsg").innerText = wishes[random];
+  document.getElementById("popup").classList.remove("hidden");
+}
+
+function showFinal(){
+  document.getElementById("popup").classList.add("hidden");
+  document.getElementById("giftPage").classList.add("hidden");
+  document.getElementById("finalPage").classList.remove("hidden");
+
+  document.getElementById("finalMsg").innerText =
+  "Dear " + name + ", welcome to a powerful and golden 2026 ✨";
+}
+
+//marquetag
+document.getElementById("newsText").innerText =
+name + " — Believe in yourself first, only then you can win in life. Everything you deserve will come to you beautifully. Consistency is enough. 2026 is going to be an amazing year for you. All your dreams will come true. Believe yourself.";
+
+
+//======================================
+//light
+//========================================
+let roomLightOn = false;
+
+function toggleRoomLight(){
+  roomLightOn = !roomLightOn;
+  document.getElementById("roomGlow")
+    .classList.toggle("on", roomLightOn);
+}
+
+
+//==================================
+//butterfly
+//================================
+const canvas = document.getElementById("butterflyCanvas");
+const ctx = canvas.getContext("2d");
+
+function resize(){
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+
+/* load butterfly image */
+const butterflyImg = new Image();
+butterflyImg.src = "butterfly2.png"; // <-- YOUR IMAGE
+
+let targetX = canvas.width / 2;
+let targetY = canvas.height / 2;
+
+let x = targetX;
+let y = targetY;
+let vx = 0;
+let vy = 0;
+let t = 0;
+
+document.addEventListener("mousemove", e=>{
+  targetX = e.clientX;
+  targetY = e.clientY;
+});
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  /* slow smooth attraction */
+  const ax = (targetX - x) * 0.006;
+  const ay = (targetY - y) * 0.006;
+
+  /* organic floating motion */
+  t += 0.03;
+  vx += ax + Math.sin(t) * 0.12;
+  vy += ay + Math.cos(t * 1.4) * 0.1;
+
+  vx *= 0.92;
+  vy *= 0.92;
+
+  x += vx;
+  y += vy;
+
+  const angle = Math.atan2(vy, vx);
+
+  /* wing sway (very subtle) */
+  const wingScale = 1 + Math.sin(t * 6) * 0.08;
+
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  ctx.scale(wingScale, 1);
+
+  ctx.drawImage(
+    butterflyImg,
+    -40,  /* half width */
+    -40,  /* half height */
+    80,   /* size */
+    80
+  );
+
+  ctx.restore();
+
+  requestAnimationFrame(animate);
+}
+
+butterflyImg.onload = animate;
+
+
+
+
+
+
+
+</script>
+
+</body>
+</html>
